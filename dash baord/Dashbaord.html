@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedro's Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1 class="main-name animate-name">PEDRO</h1>
+
+    <div class="top-banner-container">
+        <img src="https://i0.wp.com/waytoomany.games/wp-content/uploads/2019/09/Header-2.jpg?resize=860%2C280&ssl=1" alt="Banner" class="full-banner">
+    </div>
+
+    <section class="achievement-board">
+        <h2 class="section-title">TOP 3 RANKINGS</h2>
+        <div class="podium">
+            <div class="game-card silver">
+                <div class="rank-badge">#2</div>
+                <div class="game-info"><h3>Halo: CE</h3><p>Combat Evolved</p></div>
+            </div>
+            <div class="game-card gold">
+                <div class="rank-badge">#1</div>
+                <div class="game-info"><h3>Halo: Reach</h3><p>Noble Team Legend</p></div>
+            </div>
+            <div class="game-card bronze">
+                <div class="rank-badge">#3</div>
+                <div class="game-info"><h3>Tomodachi Life</h3><p>Living the Dream</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bio-container">
+        <div class="bio-content">
+            <h2>About Me</h2>
+            <p>Hello! I am <strong>Pedro</strong>. I have a pet dog named <strong>Koda</strong>. I love video games and creating art.</p>
+            <div class="interests-grid">
+                <div class="interest-item">
+                    <h3>All Favorite Games</h3>
+                    <p>Halo: CE, Halo Reach, GTA 5, RDR2, Borderlands 2, L4D2...</p>
+                </div>
+                <div class="interest-item">
+                    <h3>Shows & Movies</h3>
+                    <p>JoJo's Bizarre Adventure, Project: Hail Mary</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="bottom-widgets">
+        <div class="koda-card">
+            <div class="koda-avatar">🐶</div>
+            <div class="koda-info">
+                <h3>Koda</h3>
+                <p class="breed">French Bulldog</p>
+                <div class="status-indicator">
+                    <span class="pulse-dot"></span>
+                    <span id="koda-status">Currently: Napping</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="container">
+            <div class="content-wrapper">
+                <header>
+                    <button id="theme-toggle">Switch Mode</button>
+                </header>
+                <main>
+                    <div id="clock" class="clock">00:00:00</div>
+                    <div class="weather-info">
+                        <h2 id="city">Troutdale, OR</h2>
+                        <div id="temp">--°F</div>
+                        <div id="description">Loading...</div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const clockDisplay = document.getElementById('clock');
+            if (clockDisplay) {
+                const now = new Date();
+                clockDisplay.textContent = now.toLocaleTimeString('en-US', { hour12: false });
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        async function getTroutdaleWeather() {
+            const tempEl = document.getElementById('temp');
+            const descEl = document.getElementById('description');
+            try {
+                const response = await fetch('https://api.open-meteo.com/v1/forecast?latitude=45.5412&longitude=-122.3884&current_weather=true&temperature_unit=fahrenheit');
+                const data = await response.json();
+                const current = data.current_weather;
+                tempEl.textContent = `${Math.round(current.temperature)}°F`;
+                const codes = { 0: "Clear Sky", 1: "Mainly Clear", 2: "Partly Cloudy", 3: "Overcast", 45: "Foggy", 61: "Rainy", 71: "Snowing", 95: "Thunderstorm" };
+                descEl.textContent = codes[current.weathercode] || "Mostly Cloudy";
+            } catch (error) {
+                tempEl.textContent = "Error";
+                descEl.textContent = "Offline";
+            }
+        }
+        getTroutdaleWeather();
+
+        const toggleBtn = document.getElementById('theme-toggle');
+        const htmlDoc = document.documentElement;
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', () => {
+                const currentTheme = htmlDoc.getAttribute('data-theme');
+                const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+                htmlDoc.setAttribute('data-theme', newTheme);
+                toggleBtn.textContent = newTheme === 'light' ? 'Switch Mode' : 'Switch Mode';
+            });
+        }
+    </script>
+</body>
+</html>
